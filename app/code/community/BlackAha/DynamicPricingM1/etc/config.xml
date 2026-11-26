@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * BlackAha Pricing Updater for Magento 1.
+ *
+ * @copyright Copyright (c) 2026 BlackAha
+ * @license   OSL-3.0, AFL-3.0
+ */
+-->
+<config>
+    <modules>
+        <BlackAha_DynamicPricingM1>
+            <version>1.0.0</version>
+        </BlackAha_DynamicPricingM1>
+    </modules>
+    <global>
+        <models>
+            <blackaha_dynamicpricingm1>
+                <class>BlackAha_DynamicPricingM1_Model</class>
+                <resourceModel>blackaha_dynamicpricingm1_resource</resourceModel>
+            </blackaha_dynamicpricingm1>
+            <blackaha_dynamicpricingm1_resource>
+                <class>BlackAha_DynamicPricingM1_Model_Resource</class>
+                <!--
+                    Real tables rather than cache entries: a cache may be flushed at any time, and
+                    losing a recorded result would let the same update be applied twice.
+                -->
+                <entities>
+                    <ledger>
+                        <table>blackaha_dynamic_pricing_ledger</table>
+                    </ledger>
+                    <nonce>
+                        <table>blackaha_dynamic_pricing_nonce</table>
+                    </nonce>
+                </entities>
+            </blackaha_dynamicpricingm1_resource>
+        </models>
+        <resources>
+            <blackaha_dynamicpricingm1_setup>
+                <setup>
+                    <module>BlackAha_DynamicPricingM1</module>
+                    <class>Mage_Core_Model_Resource_Setup</class>
+                </setup>
+            </blackaha_dynamicpricingm1_setup>
+        </resources>
+        <helpers>
+            <blackaha_dynamicpricingm1>
+                <class>BlackAha_DynamicPricingM1_Helper</class>
+            </blackaha_dynamicpricingm1>
+        </helpers>
+        <blocks>
+            <blackaha_dynamicpricingm1>
+                <class>BlackAha_DynamicPricingM1_Block</class>
+            </blackaha_dynamicpricingm1>
+        </blocks>
+    </global>
+    <frontend>
+        <routers>
+            <blackaha_dynamicpricingm1>
+                <use>standard</use>
+                <args>
+                    <module>BlackAha_DynamicPricingM1</module>
+                    <frontName>dynamicpricing</frontName>
+                </args>
+            </blackaha_dynamicpricingm1>
+        </routers>
+    </frontend>
+    <admin>
+        <routers>
+            <adminhtml>
+                <args>
+                    <modules>
+                        <BlackAha_DynamicPricingM1 before="Mage_Adminhtml">BlackAha_DynamicPricingM1_Adminhtml</BlackAha_DynamicPricingM1>
+                    </modules>
+                </args>
+            </adminhtml>
+        </routers>
+    </admin>
+    <adminhtml>
+        <layout>
+            <updates>
+                <blackaha_dynamicpricingm1>
+                    <file>blackaha_dynamicpricingm1.xml</file>
+                </blackaha_dynamicpricingm1>
+            </updates>
+        </layout>
+    </adminhtml>
+    <default>
+        <blackaha_dynamic_pricing>
+            <general>
+                <website_id>0</website_id>
+                <ledger_retention_days>30</ledger_retention_days>
+            </general>
+        </blackaha_dynamic_pricing>
+    </default>
+    <crontab>
+        <jobs>
+            <blackaha_dynamic_pricing_cleanup>
+                <schedule>
+                    <cron_expr>17 3 * * *</cron_expr>
+                </schedule>
+                <run>
+                    <model>blackaha_dynamicpricingm1/cron::cleanup</model>
+                </run>
+            </blackaha_dynamic_pricing_cleanup>
+        </jobs>
+    </crontab>
+</config>

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * BlackAha Pricing Updater for Magento 1.
+ *
+ * @copyright Copyright (c) 2026 BlackAha
+ * @license   OSL-3.0, AFL-3.0
+ */
+-->
+<layout version="0.1.0">
+    <adminhtml_dynamicpricing_connection_index>
+        <reference name="head">
+            <action method="addCss"><name>blackaha/dynamicpricingm1/connection.css</name></action>
+            <action method="addItem"><type>skin_js</type><name>blackaha/dynamicpricingm1/connection.js</name></action>
+        </reference>
+        <reference name="content">
+            <block type="blackaha_dynamicpricingm1/adminhtml_connection"
+                   name="blackaha.dynamicpricingm1.connection"
+                   template="blackaha/dynamicpricingm1/connection.phtml"/>
+        </reference>
+    </adminhtml_dynamicpricing_connection_index>
+</layout>

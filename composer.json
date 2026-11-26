@@ -1,0 +1,41 @@
+{
+    "name": "blackaha/magento1-module-dynamic-pricing",
+    "description": "Keeps your Magento 1 / OpenMage product prices in line with the prices you set in BlackAha: matched by SKU, applied automatically, every result reported back.",
+    "type": "magento-module",
+    "version": "1.0.0",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
+    "keywords": [
+        "magento",
+        "magento1",
+        "openmage",
+        "price",
+        "pricing",
+        "price update",
+        "repricing",
+        "sku",
+        "blackaha"
+    ],
+    "homepage": "https://app.blackaha.com",
+    "authors": [
+        {
+            "name": "BlackAha",
+            "email": "support@blackaha.com",
+            "homepage": "https://app.blackaha.com"
+        }
+    ],
+    "support": {
+        "email": "support@blackaha.com",
+        "docs": "https://app.blackaha.com"
+    },
+    "require": {
+        "php": ">=7.2.0",
+        "ext-curl": "*",
+        "ext-json": "*"
+    },
+    "suggest": {
+        "magento-hackathon/magento-composer-installer": "Installs the files listed in modman into the Magento root"
+    }
+}
