@@ -1,6 +1,6 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -12,6 +12,8 @@
 class BlackAha_DynamicPricingM1_Model_System_Config_Source_Website
 {
     /**
+     * Options for the website select: "not chosen", then every website.
+     *
      * @return array
      */
     public function toOptionArray()

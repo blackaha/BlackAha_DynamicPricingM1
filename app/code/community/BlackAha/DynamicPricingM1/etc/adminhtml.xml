@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -12,7 +12,7 @@
         <catalog>
             <children>
                 <blackaha_dynamic_pricing translate="title" module="blackaha_dynamicpricingm1">
-                    <title>Pricing Updater</title>
+                    <title>Dynamic Pricing</title>
                     <sort_order>100</sort_order>
                     <action>adminhtml/dynamicpricing_connection</action>
                 </blackaha_dynamic_pricing>
@@ -25,8 +25,9 @@
                 <children>
                     <catalog>
                         <children>
+                            <!-- Catalog > Dynamic Pricing: connection page. -->
                             <blackaha_dynamic_pricing translate="title" module="blackaha_dynamicpricingm1">
-                                <title>Pricing Updater</title>
+                                <title>Dynamic Pricing</title>
                                 <sort_order>100</sort_order>
                             </blackaha_dynamic_pricing>
                         </children>
@@ -35,8 +36,10 @@
                         <children>
                             <config>
                                 <children>
+                                    <!-- System > Configuration > BlackAha > Dynamic Pricing. -->
                                     <blackaha_dynamic_pricing translate="title" module="blackaha_dynamicpricingm1">
-                                        <title>BlackAha Pricing Updater</title>
+                                        <title>BlackAha Dynamic Pricing</title>
+                                        <sort_order>100</sort_order>
                                     </blackaha_dynamic_pricing>
                                 </children>
                             </config>

@@ -1,26 +1,33 @@
 <?xml version="1.0"?>
 <!--
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
  */
 -->
 <config>
+    <tabs>
+        <blackaha translate="label" module="blackaha_dynamicpricingm1">
+            <label>BlackAha</label>
+            <sort_order>400</sort_order>
+        </blackaha>
+    </tabs>
     <sections>
         <blackaha_dynamic_pricing translate="label" module="blackaha_dynamicpricingm1">
-            <label>BlackAha Pricing Updater</label>
-            <tab>catalog</tab>
+            <label>Dynamic Pricing</label>
+            <tab>blackaha</tab>
+            <class>separator-top</class>
             <frontend_type>text</frontend_type>
-            <sort_order>900</sort_order>
+            <sort_order>10</sort_order>
             <show_in_default>1</show_in_default>
             <show_in_website>0</show_in_website>
             <show_in_store>0</show_in_store>
             <groups>
                 <general translate="label comment">
                     <label>Price updates</label>
-                    <comment>The connection itself is managed in Catalog > Pricing Updater.</comment>
+                    <comment>The connection itself is managed in Catalog > Dynamic Pricing.</comment>
                     <frontend_type>text</frontend_type>
                     <sort_order>10</sort_order>
                     <show_in_default>1</show_in_default>
@@ -30,7 +37,9 @@
                     <fields>
                         <website_id translate="label comment">
                             <label>Website for price updates</label>
-                            <comment>Used only when Catalog > Price > Catalog Price Scope is "Website". Prices are written to this one website, never to all websites at once. With a single website it is used automatically.</comment>
+                            <comment><![CDATA[Used only when Catalog > Price > Catalog Price Scope is "Website".
+Prices are written to this one website, never to all websites at once.
+With a single website it is used automatically.]]></comment>
                             <frontend_type>select</frontend_type>
                             <source_model>blackaha_dynamicpricingm1/system_config_source_website</source_model>
                             <sort_order>10</sort_order>
@@ -40,7 +49,8 @@
                         </website_id>
                         <ledger_retention_days translate="label comment">
                             <label>Keep results for (days)</label>
-                            <comment>A repeated update is answered from these results instead of being applied again. At least 1.</comment>
+                            <comment><![CDATA[A repeated update is answered from these results
+instead of being applied again. At least 1.]]></comment>
                             <frontend_type>text</frontend_type>
                             <validate>required-entry validate-digits validate-greater-than-zero</validate>
                             <sort_order>20</sort_order>

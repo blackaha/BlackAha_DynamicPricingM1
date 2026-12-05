@@ -1,6 +1,6 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -21,7 +21,11 @@ class BlackAha_DynamicPricingM1_Model_Urls
     const ROUTE_VERIFY = 'dynamicpricing/connect/verify';
     const ROUTE_CALLBACK = 'dynamicpricing/connect/callback';
 
-    /** Host suffixes that never denote a public site. */
+    /**
+     * Host suffixes that never denote a public site.
+     *
+     * @var string[]
+     */
     private static $internalSuffixes = array(
         '.localhost', '.local', '.internal', '.lan', '.home.arpa', '.test', '.invalid', '.example',
     );
@@ -37,6 +41,8 @@ class BlackAha_DynamicPricingM1_Model_Urls
     }
 
     /**
+     * The webhook URL for a slug.
+     *
      * @param string $slug
      * @return string
      */
@@ -46,6 +52,8 @@ class BlackAha_DynamicPricingM1_Model_Urls
     }
 
     /**
+     * The URL the pricing service checks during a connection.
+     *
      * @return string
      */
     public function verifyUrl()
@@ -54,6 +62,8 @@ class BlackAha_DynamicPricingM1_Model_Urls
     }
 
     /**
+     * The URL the browser returns to after the approval.
+     *
      * @return string
      */
     public function callbackUrl()
@@ -62,8 +72,10 @@ class BlackAha_DynamicPricingM1_Model_Urls
     }
 
     /**
-     * Whether the site can be connected: a public HTTPS address, with every endpoint
-     * on that same host. Returns the problem, or null when there is none.
+     * Whether the site can be connected.
+     *
+     * A public HTTPS address, with every endpoint on that same host. Returns the problem,
+     * or null when there is none.
      *
      * @return string|null 'site_not_public', 'site_hosts_differ' or null.
      */
@@ -76,6 +88,7 @@ class BlackAha_DynamicPricingM1_Model_Urls
         }
 
         if (!$this->isLocalEnvironment()) {
+            // phpcs:ignore Magento2.Functions.DiscouragedFunction -- splits a URL into parts; every part is checked below
             $parts = parse_url($site);
 
             if ('https' !== $parts['scheme'] || !$this->isPublicHost($parts['host'])) {
@@ -105,6 +118,7 @@ class BlackAha_DynamicPricingM1_Model_Urls
      */
     public function origin($url)
     {
+        // phpcs:ignore Magento2.Functions.DiscouragedFunction -- splits a URL into parts; every part is checked below
         $parts = parse_url((string) $url);
 
         if (!is_array($parts)
@@ -119,8 +133,9 @@ class BlackAha_DynamicPricingM1_Model_Urls
     }
 
     /**
-     * Whether the host is a public domain name: no IP address, no single-label or
-     * reserved internal name.
+     * Whether the host is a public domain name.
+     *
+     * No IP address, no single-label or reserved internal name.
      *
      * @param string $host
      * @return bool
@@ -143,8 +158,9 @@ class BlackAha_DynamicPricingM1_Model_Urls
     }
 
     /**
-     * Whether Magento runs in developer mode, where plain HTTP and internal
-     * addresses are allowed for testing.
+     * Whether Magento runs in developer mode.
+     *
+     * Plain HTTP and internal addresses are then allowed for testing.
      *
      * @return bool
      */
@@ -154,6 +170,8 @@ class BlackAha_DynamicPricingM1_Model_Urls
     }
 
     /**
+     * Secure base link URL of the default store view.
+     *
      * @return string
      */
     private function linkBase()
@@ -162,6 +180,8 @@ class BlackAha_DynamicPricingM1_Model_Urls
     }
 
     /**
+     * The default store view.
+     *
      * @return Mage_Core_Model_Store
      */
     private function defaultStore()

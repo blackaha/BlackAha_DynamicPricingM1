@@ -1,6 +1,6 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -61,6 +61,7 @@ class BlackAha_DynamicPricingM1_Model_Writer
         if ($currency !== $storeCurrency) {
             return BlackAha_DynamicPricingM1_Model_Protocol::failed(
                 $helper->__(
+                    // phpcs:ignore Generic.Files.LineLength.TooLong -- translatable phrase kept whole for the translation CSV
                     'The price is in %s but the store\'s base currency is %s. Prices are never converted automatically, so the price was not changed.',
                     $currency,
                     $storeCurrency
@@ -79,6 +80,7 @@ class BlackAha_DynamicPricingM1_Model_Writer
         if (abs(round($target, self::PRICE_PRECISION) - $target) > 0.0000001) {
             return BlackAha_DynamicPricingM1_Model_Protocol::failed(
                 $helper->__(
+                    // phpcs:ignore Generic.Files.LineLength.TooLong -- translatable phrase kept whole for the translation CSV
                     'The price %s has more decimals than the store shows (%d). Prices are never rounded automatically, so the price was not changed.',
                     $price,
                     self::PRICE_PRECISION
@@ -100,6 +102,7 @@ class BlackAha_DynamicPricingM1_Model_Writer
             return BlackAha_DynamicPricingM1_Model_Protocol::failed(
                 '' !== $reason
                     ? $reason
+                    // phpcs:ignore Generic.Files.LineLength.TooLong -- translatable phrase kept whole for the translation CSV
                     : $helper->__('This product is protected from automatic price updates by the store, so the price was not changed.'),
                 $reference
             );
@@ -167,6 +170,7 @@ class BlackAha_DynamicPricingM1_Model_Writer
 
         return BlackAha_DynamicPricingM1_Model_Protocol::failed(
             $helper->__(
+                // phpcs:ignore Generic.Files.LineLength.TooLong -- translatable phrase kept whole for the translation CSV
                 'The store did not keep the new price: %s was saved but the product sells at %s. A catalog price rule, a tier price or another extension may be changing it.',
                 $price,
                 null === $effective
@@ -272,8 +276,9 @@ class BlackAha_DynamicPricingM1_Model_Writer
     }
 
     /**
-     * Whether any catalog price rule is active, so that stores without rules skip
-     * recomputing them.
+     * Whether any catalog price rule is active.
+     *
+     * Stores without rules then skip recomputing them.
      *
      * @return bool
      */

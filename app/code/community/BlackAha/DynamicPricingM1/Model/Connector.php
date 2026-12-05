@@ -1,6 +1,6 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -42,6 +42,7 @@ class BlackAha_DynamicPricingM1_Model_Connector
     {
         $url = $this->settings()->getServiceUrl();
         $origin = $this->urls()->origin($url);
+        // phpcs:ignore Magento2.Functions.DiscouragedFunction -- only reads the path of the configured service URL
         $parts = parse_url($url);
         $path = is_array($parts) && isset($parts['path']) ? $parts['path'] : '';
 
@@ -90,6 +91,7 @@ class BlackAha_DynamicPricingM1_Model_Connector
 
         if ('site_hosts_differ' === $problem) {
             return $this->__(
+                // phpcs:ignore Generic.Files.LineLength.TooLong -- translatable phrase kept whole for the translation CSV
                 'The base URL and the base link URL of the default store view use different domains or protocols. Set both secure URLs to the same HTTPS address, then try again.'
             );
         }
@@ -98,8 +100,9 @@ class BlackAha_DynamicPricingM1_Model_Connector
     }
 
     /**
-     * Opens a connection attempt and returns the URL the administrator must be sent
-     * to in order to approve it.
+     * Opens a connection attempt.
+     *
+     * Returns the URL the administrator must be sent to in order to approve it.
      *
      * @param int $userId Administrator starting the attempt.
      * @param string $returnUrl Admin page the browser comes back to.
@@ -173,8 +176,10 @@ class BlackAha_DynamicPricingM1_Model_Connector
     }
 
     /**
-     * Finishes an approved attempt: exchanges the approval for the signing secret
-     * and stores the new connection, under a new webhook URL.
+     * Finishes an approved attempt.
+     *
+     * Exchanges the approval for the signing secret and stores the new connection,
+     * under a new webhook URL.
      *
      * @param string $connectId
      * @param string $state
@@ -217,8 +222,9 @@ class BlackAha_DynamicPricingM1_Model_Connector
     }
 
     /**
-     * Ends an attempt the administrator declined on the pricing service. The
-     * request must carry the attempt's state, so that nobody else can cancel it.
+     * Ends an attempt the administrator declined on the pricing service.
+     *
+     * The request must carry the attempt's state, so that nobody else can cancel it.
      *
      * @param string $connectId
      * @param string $state
@@ -265,8 +271,9 @@ class BlackAha_DynamicPricingM1_Model_Connector
     }
 
     /**
-     * The proof answering the pricing service's check, or null when no attempt with
-     * this id is pending.
+     * The proof answering the pricing service's check.
+     *
+     * Null when no attempt with this id is pending.
      *
      * @param string $connectId
      * @param string $challenge
@@ -331,9 +338,12 @@ class BlackAha_DynamicPricingM1_Model_Connector
     }
 
     /**
-     * The approval link: the address given by the service, unchanged, followed by
-     * a fresh timestamp, the attempt's state and their signature.
+     * The approval link.
      *
+     * The address given by the service, unchanged, followed by a fresh timestamp,
+     * the attempt's state and their signature.
+     *
+     * @param array $attempt
      * @return string
      */
     private function consentLink(array $attempt)
@@ -388,6 +398,8 @@ class BlackAha_DynamicPricingM1_Model_Connector
     /**
      * The pending attempt, provided the request carries its state.
      *
+     * @param string $connectId
+     * @param string $state
      * @return array
      * @throws BlackAha_DynamicPricingM1_Exception_Connect When the attempt is unknown or the state differs.
      */
@@ -405,6 +417,7 @@ class BlackAha_DynamicPricingM1_Model_Connector
         if (!is_string($attempt['state']) || !hash_equals($attempt['state'], (string) $state)) {
             throw new BlackAha_DynamicPricingM1_Exception_Connect(
                 'state_mismatch',
+                // phpcs:ignore Generic.Files.LineLength.TooLong -- translatable phrase kept whole for the translation CSV
                 $this->__('This approval does not belong to the connection request started from this store. Please start again.')
             );
         }
@@ -415,6 +428,7 @@ class BlackAha_DynamicPricingM1_Model_Connector
     /**
      * Deletes an attempt and the pointer of its administrator.
      *
+     * @param array $attempt
      * @return void
      */
     private function end(array $attempt)
@@ -428,6 +442,8 @@ class BlackAha_DynamicPricingM1_Model_Connector
     }
 
     /**
+     * Cache key of an attempt.
+     *
      * @param string $connectId
      * @return string
      */
@@ -439,6 +455,9 @@ class BlackAha_DynamicPricingM1_Model_Connector
     /**
      * Exchanges the approval for the connection's signing secret.
      *
+     * @param array $attempt
+     * @param string $code
+     * @param string $webhookUrl
      * @return array Keys signing_secret, workspace_id, clock_offset.
      * @throws BlackAha_DynamicPricingM1_Exception_Connect When the exchange fails.
      */
@@ -478,7 +497,8 @@ class BlackAha_DynamicPricingM1_Model_Connector
                     throw $this->unexpectedAnswer('token');
                 }
 
-                // How far this server's clock is from the service's, so webhook timestamps can be read on the service's clock.
+                // How far this server's clock is from the service's, so webhook timestamps
+                // can be read on the service's clock.
                 $serverTime = isset($data['server_time']) && is_int($data['server_time']) ? $data['server_time'] : null;
 
                 return array(
@@ -504,6 +524,11 @@ class BlackAha_DynamicPricingM1_Model_Connector
     /**
      * Sends JSON to the pricing service, from the server.
      *
+     * @param string $service
+     * @param string $call
+     * @param string $path
+     * @param array $body
+     * @param array $headers
      * @return array Status, then the decoded answer ([] when it is not a JSON object).
      * @throws BlackAha_DynamicPricingM1_Exception_Connect When the service cannot be reached.
      */
@@ -514,6 +539,8 @@ class BlackAha_DynamicPricingM1_Model_Connector
             $lines[] = $name . ': ' . $value;
         }
 
+        // Magento 1 has no HTTP client that sets these options reliably on every version: plain cURL.
+        // phpcs:disable Magento2.Functions.DiscouragedFunction
         $responseHeaders = array();
         $handle = curl_init($service . $path);
         curl_setopt_array(
@@ -546,6 +573,7 @@ class BlackAha_DynamicPricingM1_Model_Connector
         if (PHP_VERSION_ID < 80000) {
             curl_close($handle);
         }
+        // phpcs:enable Magento2.Functions.DiscouragedFunction
 
         if (false === $raw || 0 === $status) {
             $this->log($call . ': ' . ('' !== $error ? $error : 'no answer'));
@@ -569,9 +597,14 @@ class BlackAha_DynamicPricingM1_Model_Connector
     }
 
     /**
-     * Turns an error answer into a message the administrator can act on, and logs
-     * the error code (never a secret) for support.
+     * Turns an error answer into a message the administrator can act on.
      *
+     * Logs the error code (never a secret) for support.
+     *
+     * @param string $call
+     * @param int $status
+     * @param array $data
+     * @param string $connectId
      * @return BlackAha_DynamicPricingM1_Exception_Connect
      */
     private function serviceError($call, $status, array $data, $connectId = '')
@@ -586,12 +619,14 @@ class BlackAha_DynamicPricingM1_Model_Connector
         switch ($code) {
             case 'clock_out_of_range':
                 $message = $this->__(
+                    // phpcs:ignore Generic.Files.LineLength.TooLong -- translatable phrase kept whole for the translation CSV
                     'Your server clock is more than a day off, so the connection was refused. Ask your host to correct the server clock, or connect manually.'
                 );
                 break;
             case 'url_not_on_site':
             case 'webhook_not_on_site':
                 $message = $this->__(
+                    // phpcs:ignore Generic.Files.LineLength.TooLong -- translatable phrase kept whole for the translation CSV
                     'This store\'s addresses were not accepted (%s). Set the secure base URL and base link URL of the default store view to the same HTTPS address, then try again.',
                     $code
                 );
@@ -599,6 +634,7 @@ class BlackAha_DynamicPricingM1_Model_Connector
             case 'invalid_signature':
             case 'invalid_timestamp':
                 $message = $this->__(
+                    // phpcs:ignore Generic.Files.LineLength.TooLong -- translatable phrase kept whole for the translation CSV
                     'The connection request did not pass a security check (%s). Please start again; if it keeps happening, connect manually and contact support.',
                     $code
                 );
@@ -653,6 +689,8 @@ class BlackAha_DynamicPricingM1_Model_Connector
     }
 
     /**
+     * Message shown when the site cannot be connected.
+     *
      * @return string
      */
     private function siteNotPublicMessage()
@@ -661,6 +699,8 @@ class BlackAha_DynamicPricingM1_Model_Connector
     }
 
     /**
+     * Stores a value in the cache.
+     *
      * @param string $key
      * @param mixed $value
      * @param int $lifetime
@@ -672,6 +712,8 @@ class BlackAha_DynamicPricingM1_Model_Connector
     }
 
     /**
+     * Reads a value from the cache.
+     *
      * @param string $key
      * @return mixed
      */
@@ -702,10 +744,13 @@ class BlackAha_DynamicPricingM1_Model_Connector
     {
         $args = func_get_args();
 
+        // phpcs:ignore Magento2.Functions.DiscouragedFunction -- forwards a variable argument list to the helper
         return (string) call_user_func_array(array(Mage::helper('blackaha_dynamicpricingm1'), '__'), $args);
     }
 
     /**
+     * The settings model.
+     *
      * @return BlackAha_DynamicPricingM1_Model_Settings
      */
     private function settings()
@@ -714,6 +759,8 @@ class BlackAha_DynamicPricingM1_Model_Connector
     }
 
     /**
+     * The URLs model.
+     *
      * @return BlackAha_DynamicPricingM1_Model_Urls
      */
     private function urls()

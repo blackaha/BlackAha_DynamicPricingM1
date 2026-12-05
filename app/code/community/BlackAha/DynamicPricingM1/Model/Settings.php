@@ -1,6 +1,6 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -69,8 +69,9 @@ class BlackAha_DynamicPricingM1_Model_Settings
     }
 
     /**
-     * Saves a secret entered by hand. A new secret is a new connection, so what was
-     * known about the previous one is forgotten.
+     * Saves a secret entered by hand.
+     *
+     * A new secret is a new connection, so what was known about the previous one is forgotten.
      *
      * @param string $secret
      * @return void
@@ -82,9 +83,16 @@ class BlackAha_DynamicPricingM1_Model_Settings
     }
 
     /**
-     * Saves a connection established through the pricing service. The slug changes
-     * with every connection, so the previous webhook URL stops answering at once.
+     * Saves a connection established through the pricing service.
      *
+     * The slug changes with every connection, so the previous webhook URL stops answering at once.
+     *
+     * @param string $slug
+     * @param string $secret
+     * @param string $workspaceId
+     * @param string $service
+     * @param int $clockOffset
+     * @param int $now
      * @return void
      */
     public function saveConnection($slug, $secret, $workspaceId, $service, $clockOffset, $now)
@@ -115,8 +123,9 @@ class BlackAha_DynamicPricingM1_Model_Settings
     }
 
     /**
-     * The stored webhook slug, '' when there is none yet. Never creates one: the
-     * webhook must not invent the URL it is called on.
+     * The stored webhook slug, '' when there is none yet.
+     *
+     * Never creates one: the webhook must not invent the URL it is called on.
      *
      * @return string
      */
@@ -145,6 +154,8 @@ class BlackAha_DynamicPricingM1_Model_Settings
     }
 
     /**
+     * A new random webhook slug.
+     *
      * @return string
      */
     public function generateSlug()
@@ -171,6 +182,8 @@ class BlackAha_DynamicPricingM1_Model_Settings
     }
 
     /**
+     * Whether the value has the form of a webhook slug.
+     *
      * @param string $slug
      * @return bool
      */
@@ -180,8 +193,9 @@ class BlackAha_DynamicPricingM1_Model_Settings
     }
 
     /**
-     * State of the connection: workspace_id, service_url, clock_offset, connected_at,
-     * last_test_at, last_update_at.
+     * State of the connection.
+     *
+     * Keys: workspace_id, service_url, clock_offset, connected_at, last_test_at, last_update_at.
      *
      * @return array
      */
@@ -238,8 +252,10 @@ class BlackAha_DynamicPricingM1_Model_Settings
     }
 
     /**
-     * Records a genuine request: keeps the workspace_id of the first one, so that
-     * later requests must carry the same, and remembers when it came in.
+     * Records a genuine request.
+     *
+     * Keeps the workspace_id of the first one, so that later requests must carry the same,
+     * and remembers when it came in.
      *
      * @param string $workspaceId
      * @param string $type
@@ -264,8 +280,9 @@ class BlackAha_DynamicPricingM1_Model_Settings
     }
 
     /**
-     * The admin page the browser returns to after the pricing service, remembered
-     * for when a callback arrives without a known attempt.
+     * The admin page the browser returns to after the pricing service.
+     *
+     * Remembered for when a callback arrives without a known attempt.
      *
      * @return string
      */
@@ -275,6 +292,8 @@ class BlackAha_DynamicPricingM1_Model_Settings
     }
 
     /**
+     * Remembers the admin page the browser returns to.
+     *
      * @param string $url
      * @return void
      */
@@ -321,6 +340,9 @@ class BlackAha_DynamicPricingM1_Model_Settings
     }
 
     /**
+     * Stores the connection state.
+     *
+     * @param array $connection
      * @return void
      */
     private function saveConnectionState(array $connection)
@@ -342,6 +364,8 @@ class BlackAha_DynamicPricingM1_Model_Settings
     }
 
     /**
+     * Stores a string under a flag code.
+     *
      * @param string $code
      * @param string $value
      * @return void
@@ -352,6 +376,8 @@ class BlackAha_DynamicPricingM1_Model_Settings
     }
 
     /**
+     * Deletes a flag, if it exists.
+     *
      * @param string $code
      * @return void
      */

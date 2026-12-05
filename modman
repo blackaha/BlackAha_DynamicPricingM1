@@ -1,4 +1,4 @@
-# BlackAha Pricing Updater for Magento 1 (BlackAha_DynamicPricingM1)
+# BlackAha Dynamic Pricing for Magento 1 (BlackAha_DynamicPricingM1)
 app/etc/modules/BlackAha_DynamicPricingM1.xml                                  app/etc/modules/BlackAha_DynamicPricingM1.xml
 app/code/community/BlackAha/DynamicPricingM1                                   app/code/community/BlackAha/DynamicPricingM1
 app/design/adminhtml/default/default/layout/blackaha_dynamicpricingm1.xml      app/design/adminhtml/default/default/layout/blackaha_dynamicpricingm1.xml

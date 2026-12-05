@@ -1,6 +1,6 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -17,6 +17,8 @@
 class BlackAha_DynamicPricingM1_WebhookController extends Mage_Core_Controller_Front_Action
 {
     /**
+     * Runs without a storefront session: authentication is the signature.
+     *
      * @return $this
      */
     public function preDispatch()
@@ -28,6 +30,8 @@ class BlackAha_DynamicPricingM1_WebhookController extends Mage_Core_Controller_F
     }
 
     /**
+     * Answers a price update or a connection test.
+     *
      * @return void
      */
     public function indexAction()
@@ -44,6 +48,7 @@ class BlackAha_DynamicPricingM1_WebhookController extends Mage_Core_Controller_F
         }
 
         // Anything printed while working (notices, output of other modules) would corrupt the signed body.
+        // phpcs:ignore Magento2.Functions.DiscouragedFunction -- stray output must not reach the signed body
         ob_start();
         $level = ob_get_level();
 
@@ -167,6 +172,8 @@ class BlackAha_DynamicPricingM1_WebhookController extends Mage_Core_Controller_F
     }
 
     /**
+     * A request header, null when absent or empty.
+     *
      * @param string $name
      * @return string|null
      */

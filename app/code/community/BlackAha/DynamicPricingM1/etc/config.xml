@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -70,7 +70,8 @@
             <adminhtml>
                 <args>
                     <modules>
-                        <BlackAha_DynamicPricingM1 before="Mage_Adminhtml">BlackAha_DynamicPricingM1_Adminhtml</BlackAha_DynamicPricingM1>
+                        <BlackAha_DynamicPricingM1 before="Mage_Adminhtml"
+                            >BlackAha_DynamicPricingM1_Adminhtml</BlackAha_DynamicPricingM1>
                     </modules>
                 </args>
             </adminhtml>
@@ -85,9 +86,15 @@
             </updates>
         </layout>
     </adminhtml>
+    <!--
+        Defaults of System > Configuration > BlackAha > Dynamic Pricing. The signing secret is not a
+        configuration value: it is encrypted with the installation key and kept in core_flag, so it never
+        appears in core_config_data or in a configuration export.
+    -->
     <default>
         <blackaha_dynamic_pricing>
             <general>
+                <!-- 0 = not chosen; with a single website that website is used. -->
                 <website_id>0</website_id>
                 <ledger_retention_days>30</ledger_retention_days>
             </general>

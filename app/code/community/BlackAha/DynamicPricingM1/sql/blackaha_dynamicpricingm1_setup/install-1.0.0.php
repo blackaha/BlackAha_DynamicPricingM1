@@ -1,6 +1,6 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -42,7 +42,7 @@ if (!$connection->isTableExists($ledgerTable)) {
             'nullable' => false,
         ), 'Concluded at, UTC')
         ->addIndex($installer->getIdxName($ledgerTable, array('created_at')), array('created_at'))
-        ->setComment('Pricing Updater: final result of each update');
+        ->setComment('BlackAha Dynamic Pricing: final result of each update');
     $connection->createTable($table);
 }
 
@@ -58,7 +58,7 @@ if (!$connection->isTableExists($nonceTable)) {
             'nullable' => false,
         ), 'Unix time')
         ->addIndex($installer->getIdxName($nonceTable, array('seen_at')), array('seen_at'))
-        ->setComment('Pricing Updater: nonces already received');
+        ->setComment('BlackAha Dynamic Pricing: nonces already received');
     $connection->createTable($table);
 }
 

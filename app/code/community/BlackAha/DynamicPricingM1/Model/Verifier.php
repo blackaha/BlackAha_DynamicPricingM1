@@ -1,6 +1,6 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -110,7 +110,11 @@ class BlackAha_DynamicPricingM1_Model_Verifier
         // 8. Replay protection.
         // Recorded on this server's own clock, which is the one the cleanup uses.
         if (!$this->nonces->rememberNonce($nonce, time())) {
-            throw new BlackAha_DynamicPricingM1_Exception_Http(400, 'nonce_reused', 'This request was already received.');
+            throw new BlackAha_DynamicPricingM1_Exception_Http(
+                400,
+                'nonce_reused',
+                'This request was already received.'
+            );
         }
 
         return $payload;
@@ -119,6 +123,10 @@ class BlackAha_DynamicPricingM1_Model_Verifier
     /**
      * Validates the body. Unknown fields are ignored; missing or mistyped ones are rejected.
      *
+     * @param string $body
+     * @param string $batchId
+     * @param string $nonce
+     * @param string $timestamp
      * @return array
      * @throws BlackAha_DynamicPricingM1_Exception_Http When the body is not acceptable.
      */
@@ -249,6 +257,7 @@ class BlackAha_DynamicPricingM1_Model_Verifier
     /**
      * Whether the array is a JSON array: keys 0, 1, 2… in order.
      *
+     * @param array $value
      * @return bool
      */
     private function isList(array $value)
@@ -272,6 +281,8 @@ class BlackAha_DynamicPricingM1_Model_Verifier
     }
 
     /**
+     * A 400 invalid_body error with the given message.
+     *
      * @param string $message
      * @return BlackAha_DynamicPricingM1_Exception_Http
      */

@@ -1,6 +1,6 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -14,13 +14,23 @@
  */
 class BlackAha_DynamicPricingM1_Exception_Http extends Exception
 {
-    /** @var int */
+    /**
+     * HTTP status to answer with.
+     *
+     * @var int
+     */
     private $status;
 
-    /** @var string */
+    /**
+     * Machine-readable code.
+     *
+     * @var string
+     */
     private $errorCode;
 
     /**
+     * Creates the exception.
+     *
      * @param int $status HTTP status to answer with.
      * @param string $errorCode Machine-readable code.
      * @param string $message Short explanation.
@@ -33,6 +43,8 @@ class BlackAha_DynamicPricingM1_Exception_Http extends Exception
     }
 
     /**
+     * HTTP status to answer with.
+     *
      * @return int
      */
     public function getStatus()
@@ -41,6 +53,8 @@ class BlackAha_DynamicPricingM1_Exception_Http extends Exception
     }
 
     /**
+     * Machine-readable code.
+     *
      * @return string
      */
     public function getErrorCode()

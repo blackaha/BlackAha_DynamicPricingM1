@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Configuration moved to its own tab: System → Configuration → BlackAha → Dynamic Pricing.
+- Admin menu and page renamed to Catalog → Dynamic Pricing.
+- PDF documentation: installation guide, user guide and reference manual.
+- Code documented and brought in line with the portable Magento coding-standard rules; no change in behaviour.
+
 ## 1.0.0 (2026-11-26)
 
 First release, for Magento Open Source 1.9.4 and OpenMage LTS 19 / 20, on PHP 7.2 to 8.5.

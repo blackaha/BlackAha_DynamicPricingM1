@@ -1,6 +1,6 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -62,6 +62,7 @@ class BlackAha_DynamicPricingM1_Model_Processor
                 $result = $ledger->getResult($updateId);
 
                 if (null === $result) {
+                    // phpcs:ignore Magento2.Performance.ForeachArrayMerge -- merges two small arrays per item, nothing accumulates
                     $result = array_merge(array('update_id' => $updateId), $this->limit($this->apply($item, $scope)));
                     $ledger->saveResult($updateId, $request['batch_id'], (string) $item['sku'], $result);
                 }

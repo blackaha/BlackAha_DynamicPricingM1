@@ -1,6 +1,6 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -28,14 +28,16 @@ class BlackAha_DynamicPricingM1_ConnectController extends Mage_Core_Controller_F
     }
 
     /**
-     * Called by the pricing service, not the browser, to make sure this site is the
-     * one that asked to connect. Answers only while an attempt with the same id is
+     * Proves to the pricing service that this site is the one that asked to connect.
+     *
+     * Called by the pricing service, not the browser. Answers only while an attempt with the same id is
      * pending; otherwise it answers as if it did not exist.
      *
      * @return void
      */
     public function verifyAction()
     {
+        // phpcs:ignore Magento2.Functions.DiscouragedFunction -- stray output must not corrupt the JSON answer
         ob_start();
         $level = ob_get_level();
 
@@ -60,7 +62,9 @@ class BlackAha_DynamicPricingM1_ConnectController extends Mage_Core_Controller_F
 
         if (null === $proof) {
             $response->setHttpResponseCode(404);
-            $response->setBody('{"code":"not_found","message":"No route was found matching the URL and request method."}');
+            $response->setBody(
+                '{"code":"not_found","message":"No route was found matching the URL and request method."}'
+            );
 
             return;
         }
@@ -154,9 +158,9 @@ class BlackAha_DynamicPricingM1_ConnectController extends Mage_Core_Controller_F
         if ('' === $url) {
             $response->setBody(
                 '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>'
-                . $this->escape($helper->__('Pricing Updater'))
+                . $this->escape($helper->__('Dynamic Pricing'))
                 . '</title></head><body><p>'
-                . $this->escape($helper->__('Open Catalog > Pricing Updater in the Magento admin to see the result.'))
+                . $this->escape($helper->__('Open Catalog > Dynamic Pricing in the Magento admin to see the result.'))
                 . '</p></body></html>'
             );
 
@@ -183,15 +187,20 @@ class BlackAha_DynamicPricingM1_ConnectController extends Mage_Core_Controller_F
     }
 
     /**
+     * HTML-escapes a value for the bounce page, which is built outside of any block.
+     *
      * @param string $value
      * @return string
      */
     private function escape($value)
     {
+        // phpcs:ignore Magento2.Functions.DiscouragedFunction -- no block or escaper exists on this bare page
         return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
     }
 
     /**
+     * The connection flow.
+     *
      * @return BlackAha_DynamicPricingM1_Model_Connector
      */
     private function connector()

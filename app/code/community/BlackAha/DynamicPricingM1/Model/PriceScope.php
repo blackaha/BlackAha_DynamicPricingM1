@@ -1,6 +1,6 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -60,7 +60,8 @@ class BlackAha_DynamicPricingM1_Model_PriceScope
 
         if (!$website || !$store || !$store->getId()) {
             $scope['error'] = Mage::helper('blackaha_dynamicpricingm1')->__(
-                'The store sets prices per website, and no website is chosen for price updates in System > Configuration > Catalog > BlackAha Pricing Updater, so the price was not changed.'
+                // phpcs:ignore Generic.Files.LineLength.TooLong -- translatable phrase kept whole for the translation CSV
+                'The store sets prices per website, and no website is chosen for price updates in System > Configuration > BlackAha > Dynamic Pricing, so the price was not changed.'
             );
 
             return $scope;
@@ -76,6 +77,8 @@ class BlackAha_DynamicPricingM1_Model_PriceScope
     }
 
     /**
+     * Whether the catalog price scope is "Website".
+     *
      * @return bool
      */
     public function isPerWebsite()

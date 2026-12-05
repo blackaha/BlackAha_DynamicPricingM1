@@ -1,6 +1,6 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -12,6 +12,7 @@
  * Pure PHP on purpose: nothing in this file depends on Magento. It is the same
  * protocol as the other platforms' modules, line for line, so they cannot drift apart.
  */
+// phpcs:disable Magento2.Functions.StaticFunction -- pure, stateless protocol functions with no Magento dependency
 class BlackAha_DynamicPricingM1_Model_Protocol
 {
     const HEADER_BATCH_ID = 'X-Pricing-Batch-Id';
@@ -53,6 +54,11 @@ class BlackAha_DynamicPricingM1_Model_Protocol
     /**
      * Signature of a request.
      *
+     * @param string $secret
+     * @param string $batchId
+     * @param string $nonce
+     * @param string $timestamp
+     * @param string $body
      * @return string
      */
     public static function signRequest($secret, $batchId, $nonce, $timestamp, $body)
@@ -67,6 +73,10 @@ class BlackAha_DynamicPricingM1_Model_Protocol
     /**
      * Signature of a response. Batch id and nonce are those of the request being answered.
      *
+     * @param string $secret
+     * @param string $batchId
+     * @param string $nonce
+     * @param string $body
      * @return string
      */
     public static function signResponse($secret, $batchId, $nonce, $body)
@@ -77,6 +87,10 @@ class BlackAha_DynamicPricingM1_Model_Protocol
     /**
      * Signature of the approval link the administrator is sent to.
      *
+     * @param string $key
+     * @param string $connectId
+     * @param int|string $ts
+     * @param string $state
      * @return string
      */
     public static function signConsent($key, $connectId, $ts, $state)
@@ -87,6 +101,9 @@ class BlackAha_DynamicPricingM1_Model_Protocol
     /**
      * Proof that this site holds the attempt key.
      *
+     * @param string $key
+     * @param string $connectId
+     * @param string $challenge
      * @return string
      */
     public static function signVerify($key, $connectId, $challenge)
@@ -97,6 +114,11 @@ class BlackAha_DynamicPricingM1_Model_Protocol
     /**
      * Signature of the request exchanging an approval for the signing secret.
      *
+     * @param string $key
+     * @param string $connectId
+     * @param int|string $timestamp
+     * @param string $code
+     * @param string $webhookUrl
      * @return string
      */
     public static function signToken($key, $connectId, $timestamp, $code, $webhookUrl)
@@ -105,6 +127,8 @@ class BlackAha_DynamicPricingM1_Model_Protocol
     }
 
     /**
+     * Whether the value has the form of a connection attempt id.
+     *
      * @param mixed $value
      * @return bool
      */
@@ -114,6 +138,8 @@ class BlackAha_DynamicPricingM1_Model_Protocol
     }
 
     /**
+     * Whether the value has the form of an approval code.
+     *
      * @param mixed $value
      * @return bool
      */
@@ -123,6 +149,8 @@ class BlackAha_DynamicPricingM1_Model_Protocol
     }
 
     /**
+     * Whether the value has the form of an attempt state.
+     *
      * @param mixed $value
      * @return bool
      */

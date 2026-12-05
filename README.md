@@ -1,4 +1,4 @@
-# BlackAha Pricing Updater for Magento 1
+# BlackAha Dynamic Pricing for Magento 1
 
 Keeps your Magento 1 product prices in line with the prices you set in **BlackAha**. When BlackAha sends a new price,
 the module finds the product by its SKU, updates the price, and tells BlackAha whether it worked and why not when it
@@ -8,6 +8,12 @@ didn't. You stay in control: nothing is converted, rounded or guessed.
 - Magento Open Source 1.9.4 or OpenMage LTS 19 / 20 · PHP 7.2 to 8.5 with the `curl` and `json` extensions
 - License: OSL-3.0 and AFL-3.0 (see `LICENSE.txt` and `LICENSE_AFL.txt`)
 - Requires a BlackAha account whose plan includes automatic price updates
+
+## Documentation
+
+- `blackaha-dynamicpricing-install-guide.pdf`: requirements, installation, upgrade and removal
+- `blackaha-dynamicpricing-user-guide.pdf`: connecting the store, settings and daily use
+- `blackaha-dynamicpricing-manual-reference.pdf`: every screen, setting, message, permission and stored item
 
 For Magento 2, use the separate module `BlackAha_DynamicPricing` (`blackaha/module-dynamic-pricing`).
 
@@ -55,14 +61,14 @@ Then flush the cache and sign in to the admin again, as above. With modman symli
 *System → Configuration → Advanced → Developer → Template Settings*.
 
 The module does not change any Magento file. It adds its own database tables, the menu entry
-**Catalog → Pricing Updater**, a configuration section, and a daily cleanup cron job. Make sure the Magento cron is
+**Catalog → Dynamic Pricing**, a configuration section, and a daily cleanup cron job. Make sure the Magento cron is
 running (`cron.sh` or `cron.php` every few minutes).
 
 ## Connecting your store to BlackAha
 
 ### One-click connection (recommended)
 
-1. Open **Catalog → Pricing Updater**.
+1. Open **Catalog → Dynamic Pricing**.
 2. Check that both lines under *Connect your store to BlackAha* show a green tick. If not, see
    [Troubleshooting](#troubleshooting).
 3. Click **Connect to BlackAha**. Sign in to BlackAha if asked, and approve the connection.
@@ -76,7 +82,7 @@ BlackAha sends no price until the connection test has succeeded.
 
 Use this if the one-click connection is not available for your store.
 
-1. Open **Catalog → Pricing Updater** and expand **Connect manually**.
+1. Open **Catalog → Dynamic Pricing** and expand **Connect manually**.
 2. Click **Copy** next to *Webhook URL*.
 3. In BlackAha, open **Workspace Settings → Pricing rules → Store connection**, paste the Webhook URL and save.
    BlackAha shows a **signing secret** once: copy it.
@@ -87,7 +93,7 @@ Keep the signing secret private. It is stored encrypted, never shown again, and 
 
 ## Settings
 
-*System → Configuration → Catalog → BlackAha Pricing Updater → Price updates*
+*System → Configuration → BlackAha → Dynamic Pricing → Price updates*
 
 - **Website for price updates**: used only when *System → Configuration → Catalog → Catalog → Price → Catalog Price
   Scope* is **Website**. Prices are written to this one website, never to all websites at once. With a single
@@ -113,7 +119,7 @@ Keep the signing secret private. It is stored encrypted, never shown again, and 
   the product's pages are cleared from the cache. With **Manual Update**, category pages and search show the new
   price after the next reindex.
 
-Every update is listed under **Recent price updates** on the Pricing Updater page, with its result and, when it was
+Every update is listed under **Recent price updates** on the Dynamic Pricing page, with its result and, when it was
 not applied, the reason.
 
 ## Troubleshooting
@@ -134,7 +140,7 @@ not applied, the reason.
 | *The price is in EUR but the store's base currency is USD.* | Use the same currency in BlackAha and in Magento. Prices are never converted. |
 | *The store sets prices per website, and no website is chosen…* | Choose **Website for price updates** in the settings above. |
 | *The store did not keep the new price: … the product sells at …* | A catalog price rule, a tier price or another extension changes the price. Adjust it, then send the price again. |
-| The menu entry does not appear, or the page says *Access denied* | Sign out of the admin and sign in again; check that your admin role has *Catalog → Pricing Updater* allowed (*System → Permissions → Roles*). |
+| The menu entry does not appear, or the page says *Access denied* | Sign out of the admin and sign in again; check that your admin role has *Catalog → Dynamic Pricing* allowed (*System → Permissions → Roles*). |
 | The page shows *404 Not Found* in the admin | Flush the cache, and disable then re-run compilation if it is on. |
 
 The module writes connection problems (never secrets) to `var/log/dynamic_pricing.log`, whether or not logging is
@@ -142,7 +148,7 @@ switched on in the developer settings. Please include the relevant lines when yo
 
 ## Disconnecting and uninstalling
 
-- **Disconnect** (on the Pricing Updater page) removes the signing secret: the store refuses price updates until it
+- **Disconnect** (on the Dynamic Pricing page) removes the signing secret: the store refuses price updates until it
   is connected again.
 - To uninstall, delete the files listed in `modman` (or run `modman remove`), flush the cache, and remove what the
   module stored in the database (add your table prefix if you use one):

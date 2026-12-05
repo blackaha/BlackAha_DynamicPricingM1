@@ -1,6 +1,6 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -12,10 +12,18 @@
  */
 class BlackAha_DynamicPricingM1_Model_Resolver
 {
-    /** Product types whose price is their own: simple, virtual, downloadable. */
+    /**
+     * Product types whose price is their own: simple, virtual, downloadable.
+     *
+     * @var string[]
+     */
     private static $pricedTypes = array('simple', 'virtual', 'downloadable');
 
-    /** Product types whose price is that of their children. */
+    /**
+     * Product types whose price is that of their children.
+     *
+     * @var string[]
+     */
     private static $compositeTypes = array('configurable', 'bundle', 'grouped');
 
     /**
@@ -64,6 +72,7 @@ class BlackAha_DynamicPricingM1_Model_Resolver
         if ($count > 1) {
             return BlackAha_DynamicPricingM1_Model_Protocol::failed(
                 $helper->__(
+                    // phpcs:ignore Generic.Files.LineLength.TooLong -- translatable phrase kept whole for the translation CSV
                     'SKU "%s" is used by %d products in the store. It must identify exactly one, so the price was not changed.',
                     $sku,
                     $count
@@ -89,6 +98,7 @@ class BlackAha_DynamicPricingM1_Model_Resolver
         if (in_array($type, self::$compositeTypes, true)) {
             return BlackAha_DynamicPricingM1_Model_Protocol::failed(
                 $helper->__(
+                    // phpcs:ignore Generic.Files.LineLength.TooLong -- translatable phrase kept whole for the translation CSV
                     'SKU "%s" belongs to a %s product, which has no price of its own. Use the SKU of one of its simple products.',
                     $sku,
                     $type
@@ -100,6 +110,7 @@ class BlackAha_DynamicPricingM1_Model_Resolver
         if (!in_array($type, self::$pricedTypes, true)) {
             return BlackAha_DynamicPricingM1_Model_Protocol::failed(
                 $helper->__(
+                    // phpcs:ignore Generic.Files.LineLength.TooLong -- translatable phrase kept whole for the translation CSV
                     'The product with SKU "%s" is of type "%s". Only simple, virtual and downloadable products can be updated.',
                     $sku,
                     $type

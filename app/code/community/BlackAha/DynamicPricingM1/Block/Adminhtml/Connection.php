@@ -1,21 +1,27 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
  */
 
 /**
- * The Pricing Updater admin page: one click to connect, one card to show the state
+ * The Dynamic Pricing admin page: one click to connect, one card to show the state
  * of the connection, the manual way as a fallback, and the latest results.
  */
 class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtml_Block_Template
 {
-    /** @var array|null */
+    /**
+     * Price scope, resolved once per page.
+     *
+     * @var array|null
+     */
     private $scope;
 
     /**
+     * State of the connection.
+     *
      * One of: disconnected, configured (a secret is stored, no signed request
      * received yet), connected.
      *
@@ -31,6 +37,8 @@ class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtm
     }
 
     /**
+     * Stored state of the connection.
+     *
      * @return array
      */
     public function getConnection()
@@ -39,6 +47,8 @@ class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtm
     }
 
     /**
+     * Whether a signing secret is saved.
+     *
      * @return bool
      */
     public function hasSecret()
@@ -47,6 +57,8 @@ class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtm
     }
 
     /**
+     * Name of the pricing service, as shown to the merchant.
+     *
      * @return string
      */
     public function getServiceName()
@@ -55,14 +67,19 @@ class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtm
     }
 
     /**
+     * Webhook URL of this store, created on first use.
+     *
      * @return string
      */
     public function getWebhookUrl()
     {
-        return Mage::getSingleton('blackaha_dynamicpricingm1/urls')->webhookUrl($this->settings()->getWebhookSlug());
+        return Mage::getSingleton('blackaha_dynamicpricingm1/urls')
+            ->webhookUrl($this->settings()->getWebhookSlug());
     }
 
     /**
+     * Why the store address cannot be connected, null when it can.
+     *
      * @return string|null
      */
     public function getSiteProblem()
@@ -71,6 +88,8 @@ class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtm
     }
 
     /**
+     * Where prices are written and in which currency.
+     *
      * @see BlackAha_DynamicPricingM1_Model_PriceScope::resolve()
      * @return array
      */
@@ -91,7 +110,9 @@ class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtm
     public function getServiceSettingsUrl()
     {
         $connection = $this->getConnection();
-        $service = $connection['service_url'] ? $connection['service_url'] : $this->connector()->serviceOriginOrEmpty();
+        $service = $connection['service_url']
+            ? $connection['service_url']
+            : $this->connector()->serviceOriginOrEmpty();
 
         return '' !== $service ? $service . '/settings/pricing-rules' : '';
     }
@@ -109,6 +130,8 @@ class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtm
     }
 
     /**
+     * Admin URL of one of the page's actions.
+     *
      * @param string $action
      * @return string
      */
@@ -118,6 +141,8 @@ class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtm
     }
 
     /**
+     * Admin URL of the module's configuration section.
+     *
      * @return string
      */
     public function getConfigUrl()
@@ -136,8 +161,9 @@ class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtm
     }
 
     /**
-     * The outcome of the last action: [type, message], or null. Type is one of
-     * success, warning, error.
+     * The outcome of the last action: [type, message], or null.
+     *
+     * Type is one of success, warning, error.
      *
      * @return array|null
      */
@@ -147,6 +173,7 @@ class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtm
             case 'connect_cancelled':
                 return array(
                     'warning',
+                    // phpcs:ignore Generic.Files.LineLength.TooLong -- translatable phrase kept whole
                     $this->__('Connection cancelled. Nothing was changed. You can start again, or connect manually below.'),
                 );
             case 'disconnected':
@@ -154,15 +181,19 @@ class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtm
             case 'invalid':
                 return array(
                     'error',
+                    // phpcs:ignore Generic.Files.LineLength.TooLong -- translatable phrase kept whole
                     $this->__('That does not look like a signing secret. Paste it exactly as it was shown to you, without spaces.'),
                 );
             case 'connect_failed':
-                $message = $this->connector()->takeError((string) $this->getRequest()->getParam('dynamic_pricing_error'));
+                $message = $this->connector()->takeError(
+                    (string) $this->getRequest()->getParam('dynamic_pricing_error')
+                );
 
                 return array(
                     'error',
                     '' !== $message
                         ? $message
+                        // phpcs:ignore Generic.Files.LineLength.TooLong -- translatable phrase kept whole
                         : $this->__('The connection could not be completed. Please start again, or connect manually below.'),
                 );
             default:
@@ -171,6 +202,8 @@ class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtm
     }
 
     /**
+     * Key of the notice passed back by the last action.
+     *
      * @return string
      */
     private function noticeKey()
@@ -223,7 +256,7 @@ class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtm
             if ('' !== $code) {
                 return Mage::app()->getLocale()->currency($code)->toCurrency((float) $amount);
             }
-        } catch (Throwable $e) {
+        } catch (Throwable $e) { // phpcs:ignore Magento2.CodeAnalysis.EmptyBlock -- falls back below
             // An unknown currency code: shown as a plain number below.
         }
 
@@ -231,6 +264,8 @@ class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtm
     }
 
     /**
+     * The latest update results, newest first.
+     *
      * @return array[]
      */
     public function getRecent()
@@ -243,6 +278,8 @@ class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtm
     }
 
     /**
+     * Whether a result row is an applied price.
+     *
      * @param array $row
      * @return bool
      */
@@ -280,12 +317,15 @@ class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtm
         return '<form method="post" action="' . $this->escapeHtml($this->getActionUrl($action)) . '"'
             . ' class="dynamic-pricing-inline-form">'
             . '<input name="form_key" type="hidden" value="' . $this->escapeHtml($this->getFormKey()) . '"/>'
-            . '<button type="submit" class="scalable ' . $this->escapeHtml($class) . ($disabled ? ' disabled' : '') . '"'
+            . '<button type="submit" class="scalable ' . $this->escapeHtml($class)
+            . ($disabled ? ' disabled' : '') . '"'
             . ($disabled ? ' disabled="disabled"' : '') . '>'
             . '<span><span><span>' . $this->escapeHtml($label) . '</span></span></span></button></form>';
     }
 
     /**
+     * The module's settings.
+     *
      * @return BlackAha_DynamicPricingM1_Model_Settings
      */
     private function settings()
@@ -294,6 +334,8 @@ class BlackAha_DynamicPricingM1_Block_Adminhtml_Connection extends Mage_Adminhtm
     }
 
     /**
+     * The connection flow.
+     *
      * @return BlackAha_DynamicPricingM1_Model_Connector
      */
     private function connector()

@@ -1,6 +1,6 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -99,8 +99,9 @@ class BlackAha_DynamicPricingM1_Model_Ledger implements BlackAha_DynamicPricingM
     }
 
     /**
-     * Records a nonce. The primary key makes this atomic: of two identical requests,
-     * only one inserts.
+     * Records a nonce.
+     *
+     * The primary key makes this atomic: of two identical requests, only one inserts.
      *
      * @param string $nonce
      * @param int $now
@@ -112,6 +113,7 @@ class BlackAha_DynamicPricingM1_Model_Ledger implements BlackAha_DynamicPricingM
         try {
             $connection = $this->connection();
             $statement = $connection->query(
+                // phpcs:ignore Magento2.SQL.RawQuery -- INSERT IGNORE has no query builder equivalent in Magento 1
                 'INSERT IGNORE INTO ' . $connection->quoteIdentifier($this->table(self::NONCE_ENTITY))
                 . ' (' . $connection->quoteIdentifier('nonce') . ', ' . $connection->quoteIdentifier('seen_at') . ')'
                 . ' VALUES (?, ?)',
@@ -130,11 +132,10 @@ class BlackAha_DynamicPricingM1_Model_Ledger implements BlackAha_DynamicPricingM
     }
 
     /**
-     * Takes the lock of an update without waiting. Returns false when another
-     * request holds it.
+     * Takes the lock of an update without waiting.
      *
-     * A MySQL named lock: it is released when the connection ends, even if the
-     * request dies half way.
+     * Returns false when another request holds it. A MySQL named lock: it is released
+     * when the connection ends, even if the request dies half way.
      *
      * @param string $updateId
      * @return bool
@@ -142,13 +143,18 @@ class BlackAha_DynamicPricingM1_Model_Ledger implements BlackAha_DynamicPricingM
     public function acquireLock($updateId)
     {
         try {
-            return 1 === (int) $this->connection()->fetchOne('SELECT GET_LOCK(?, 0)', array($this->lockName($updateId)));
+            return 1 === (int) $this->connection()->fetchOne(
+                'SELECT GET_LOCK(?, 0)',
+                array($this->lockName($updateId))
+            );
         } catch (Throwable $e) {
             return false;
         }
     }
 
     /**
+     * Releases the lock of an update.
+     *
      * @param string $updateId
      * @return void
      */
@@ -156,6 +162,7 @@ class BlackAha_DynamicPricingM1_Model_Ledger implements BlackAha_DynamicPricingM
     {
         try {
             $this->connection()->fetchOne('SELECT RELEASE_LOCK(?)', array($this->lockName($updateId)));
+        // phpcs:ignore Magento2.CodeAnalysis.EmptyBlock -- the lock ends with the connection anyway
         } catch (Throwable $e) {
             // The lock ends with the connection anyway.
         }
@@ -219,6 +226,8 @@ class BlackAha_DynamicPricingM1_Model_Ledger implements BlackAha_DynamicPricingM
     }
 
     /**
+     * Real name of a table entity, with the table prefix.
+     *
      * @param string $entity
      * @return string
      */
@@ -228,6 +237,8 @@ class BlackAha_DynamicPricingM1_Model_Ledger implements BlackAha_DynamicPricingM
     }
 
     /**
+     * The write connection.
+     *
      * @return Varien_Db_Adapter_Interface
      */
     private function connection()

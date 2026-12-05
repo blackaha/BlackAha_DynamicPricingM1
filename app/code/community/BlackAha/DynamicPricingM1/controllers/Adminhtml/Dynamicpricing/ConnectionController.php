@@ -1,13 +1,13 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
  */
 
 /**
- * Catalog > Pricing Updater: one card to connect and show the state of the
+ * Catalog > Dynamic Pricing: one card to connect and show the state of the
  * connection, the manual way as a fallback, and the latest results.
  */
 class BlackAha_DynamicPricingM1_Adminhtml_Dynamicpricing_ConnectionController extends Mage_Adminhtml_Controller_Action
@@ -32,6 +32,8 @@ class BlackAha_DynamicPricingM1_Adminhtml_Dynamicpricing_ConnectionController ex
     protected $_forcedFormKeyActions = array('start', 'disconnect', 'saveSecret');
 
     /**
+     * Whether the admin user may open the page (ACL).
+     *
      * @return bool
      */
     protected function _isAllowed()
@@ -40,11 +42,13 @@ class BlackAha_DynamicPricingM1_Adminhtml_Dynamicpricing_ConnectionController ex
     }
 
     /**
+     * The Dynamic Pricing page.
+     *
      * @return void
      */
     public function indexAction()
     {
-        $this->_title($this->__('Catalog'))->_title($this->__('Pricing Updater'));
+        $this->_title($this->__('Catalog'))->_title($this->__('Dynamic Pricing'));
         $this->loadLayout();
         $this->_setActiveMenu('catalog/blackaha_dynamic_pricing');
         $this->renderLayout();
@@ -152,8 +156,10 @@ class BlackAha_DynamicPricingM1_Adminhtml_Dynamicpricing_ConnectionController ex
     }
 
     /**
-     * The Pricing Updater page, without the URL secret key, which is bound to the
-     * admin session and would not survive the trip to the pricing service.
+     * The Dynamic Pricing page URL, without the URL secret key.
+     *
+     * The key is bound to the admin session and would not survive the trip to the
+     * pricing service.
      *
      * @return string
      */

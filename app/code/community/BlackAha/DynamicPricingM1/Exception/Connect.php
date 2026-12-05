@@ -1,6 +1,6 @@
 <?php
 /**
- * BlackAha Pricing Updater for Magento 1.
+ * BlackAha Dynamic Pricing for Magento 1.
  *
  * @copyright Copyright (c) 2026 BlackAha
  * @license   OSL-3.0, AFL-3.0
@@ -13,10 +13,16 @@
  */
 class BlackAha_DynamicPricingM1_Exception_Connect extends RuntimeException
 {
-    /** @var string */
+    /**
+     * Short code, for the log.
+     *
+     * @var string
+     */
     private $reason;
 
     /**
+     * Creates the exception.
+     *
      * @param string $reason Short code, for the log.
      * @param string $message Message for the administrator, already translated.
      */
@@ -27,6 +33,8 @@ class BlackAha_DynamicPricingM1_Exception_Connect extends RuntimeException
     }
 
     /**
+     * Short code, for the log.
+     *
      * @return string
      */
     public function getReason()
