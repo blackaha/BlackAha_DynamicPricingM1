@@ -2,7 +2,7 @@
     "name": "blackaha/magento1-module-dynamic-pricing",
     "description": "Keeps your Magento 1 / OpenMage product prices in line with the prices you set in BlackAha: matched by SKU, applied automatically, every result reported back.",
     "type": "magento-module",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "license": [
         "OSL-3.0",
         "AFL-3.0"

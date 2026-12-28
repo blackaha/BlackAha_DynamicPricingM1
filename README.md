@@ -4,7 +4,7 @@ Keeps your Magento 1 product prices in line with the prices you set in **BlackAh
 the module finds the product by its SKU, updates the price, and tells BlackAha whether it worked and why not when it
 didn't. You stay in control: nothing is converted, rounded or guessed.
 
-- Module `BlackAha_DynamicPricingM1`, version 1.0.0
+- Module `BlackAha_DynamicPricingM1`, version 1.0.1
 - Magento Open Source 1.9.4 or OpenMage LTS 19 / 20 · PHP 7.2 to 8.5 with the `curl` and `json` extensions
 - License: OSL-3.0 and AFL-3.0 (see `LICENSE.txt` and `LICENSE_AFL.txt`)
 - Requires a BlackAha account whose plan includes automatic price updates

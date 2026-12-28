@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.1 (2026-12-28)
 
 - Configuration moved to its own tab: System → Configuration → BlackAha → Dynamic Pricing.
 - Admin menu and page renamed to Catalog → Dynamic Pricing.
