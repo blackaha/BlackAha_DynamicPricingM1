@@ -36,7 +36,7 @@ class BlackAha_DynamicPricingM1_Adminhtml_Dynamicpricing_ConnectionController ex
      *
      * @return bool
      */
-    protected function _isAllowed()
+    protected function _isAllowed(): bool
     {
         return Mage::getSingleton('admin/session')->isAllowed(self::ADMIN_RESOURCE);
     }
